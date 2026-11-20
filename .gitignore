@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.DS_Store
+
+# Local project documents and generated artifacts
+/docs/
+/data/
+/outputs/
+/MANIFEST.sha256
+/reports/demo_*_check.json
+/reports/demo_*_prepare.json
+/reports/output_verification.json
+/reports/tests.txt

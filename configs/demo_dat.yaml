@@ -1,0 +1,75 @@
+run:
+  name: m1_demo_dat
+  start: '2001-01-10'
+  end: '2001-01-10'
+  output_dir: ../outputs/demo_dat
+input:
+  format: dat
+  level_units: hPa
+  variables:
+    t:
+      file: ../data/demo/t.dat
+      units: K
+      layout:
+      - time
+      - level
+      - lat
+      - lon
+      times_per_file: 4
+    v:
+      file: ../data/demo/v.dat
+      units: m/s
+      layout:
+      - time
+      - level
+      - lat
+      - lon
+      times_per_file: 4
+    ps:
+      file: ../data/demo/ps.dat
+      units: hPa
+      layout:
+      - time
+      - lat
+      - lon
+      times_per_file: 4
+  grid:
+    lat:
+      start: 90.0
+      step: -5.0
+      n: 37
+    lon:
+      start: -180.0
+      step: 5.0
+      n: 72
+    levels:
+    - 1000
+    - 500
+    - 100
+  dat:
+    dtype: float32
+    endian: little
+    fill_value: 9.96921e+36
+regrid:
+  method: auto
+vertical:
+  theta_levels:
+  - 210
+  - 260
+  - 270
+  - 280
+  - 290
+  - 300
+  - 315
+  - 330
+  - 350
+  - 370
+  - 400
+  - 450
+  - 550
+  - 650
+  - 850
+  - 1200
+output:
+  dtype: float32
+  compress: true

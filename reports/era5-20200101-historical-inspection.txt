@@ -1,0 +1,24 @@
+Historical ERA5 single-day input inspection
+Inspection date: 2026-11-11
+Sample date: 2020-01-01
+Environment: Rocky Linux 9.5, Python 3.10.14, NumPy 1.26.4, xarray 2023.6.0, netCDF4 backend.
+This excerpt records a previous input and grid check. The README explains how to obtain the sample and rerun the inspection.
+
+--- input sample for 2020-01-01 (source grid, after unit conversion) ---
+t        dims={'time': 4, 'level': 19, 'lat': 181, 'lon': 360} units=K       min=179.933 max=317.827 nan=0
+u        dims={'time': 4, 'level': 19, 'lat': 181, 'lon': 360} units=m s-1   min=-107.508 max=197.773 nan=0
+v        dims={'time': 4, 'level': 19, 'lat': 181, 'lon': 360} units=m s-1   min=-155.057 max=150.881 nan=0
+w        dims={'time': 4, 'level': 19, 'lat': 181, 'lon': 360} units=Pa s-1  min=-10.4773 max=7.66164 nan=0
+q        dims={'time': 4, 'level': 19, 'lat': 181, 'lon': 360} units=kg kg-1 min=3.10751e-08 max=0.0220215 nan=0
+ps       dims={'time': 4, 'lat': 181, 'lon': 360} units=Pa      min=50424.4 max=103748 nan=0
+t2m      dims={'time': 4, 'lat': 181, 'lon': 360} units=K       min=220.852 max=318.302 nan=0
+d2m      dims={'time': 4, 'lat': 181, 'lon': 360} units=K       min=218.402 max=300.968 nan=0
+u10      dims={'time': 4, 'lat': 181, 'lon': 360} units=m s-1   min=-22.3351 max=23.4911 nan=0
+v10      dims={'time': 4, 'lat': 181, 'lon': 360} units=m s-1   min=-29.0294 max=23.4557 nan=0
+lat: -90 .. 90 step 1 (n=181)
+lon: 0 .. 359 step 1 (n=360)
+level (hPa, n=19): [1000.0, 925.0, 850.0, 700.0, 600.0, 500.0, 400.0, 300.0, 250.0, 200.0, 150.0, 100.0, 70.0, 50.0, 30.0, 20.0, 10.0, 5.0, 1.0]
+time steps: ['2020-01-01T00:00', '2020-01-01T06:00', '2020-01-01T12:00', '2020-01-01T18:00']
+--- output grid ---
+lat -90..90 (n=181), lon 0..359 (n=360), regrid method: none (identical grid)
+theta levels (K, n=16): [210.0, 260.0, 270.0, 280.0, 290.0, 300.0, 315.0, 330.0, 350.0, 370.0, 400.0, 450.0, 550.0, 650.0, 850.0, 1200.0]

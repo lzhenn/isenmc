@@ -1,0 +1,72 @@
+run:
+  name: m1_era5_1p5deg
+  start: '2020-01-01'
+  end: '2020-01-01'
+  output_dir: ../outputs/era5_1p5deg
+input:
+  format: netcdf
+  level_units: hPa
+  variables:
+    t:
+      file: ../data/era5/1p5deg/era5_pl_{date:%Y%m%d}.nc
+      name: t
+      units: K
+    u:
+      file: ../data/era5/1p5deg/era5_pl_{date:%Y%m%d}.nc
+      name: u
+      units: m/s
+    v:
+      file: ../data/era5/1p5deg/era5_pl_{date:%Y%m%d}.nc
+      name: v
+      units: m/s
+    w:
+      file: ../data/era5/1p5deg/era5_pl_{date:%Y%m%d}.nc
+      name: w
+      units: Pa/s
+    q:
+      file: ../data/era5/1p5deg/era5_pl_{date:%Y%m%d}.nc
+      name: q
+      units: kg/kg
+    ps:
+      file: ../data/era5/1p5deg/era5_sl_{date:%Y%m%d}.nc
+      name: sp
+      units: Pa
+    t2m:
+      file: ../data/era5/1p5deg/era5_sl_{date:%Y%m%d}.nc
+      name: t2m
+      units: K
+    d2m:
+      file: ../data/era5/1p5deg/era5_sl_{date:%Y%m%d}.nc
+      name: d2m
+      units: K
+    u10:
+      file: ../data/era5/1p5deg/era5_sl_{date:%Y%m%d}.nc
+      name: u10
+      units: m/s
+    v10:
+      file: ../data/era5/1p5deg/era5_sl_{date:%Y%m%d}.nc
+      name: v10
+      units: m/s
+regrid:
+  method: auto
+vertical:
+  theta_levels:
+  - 210
+  - 260
+  - 270
+  - 280
+  - 290
+  - 300
+  - 315
+  - 330
+  - 350
+  - 370
+  - 400
+  - 450
+  - 550
+  - 650
+  - 850
+  - 1200
+output:
+  dtype: float32
+  compress: true

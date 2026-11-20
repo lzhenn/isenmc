@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "isenmc-m1"
+version = "0.1.0a1"
+description = "M1 single-day data specification and grid validation"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8", "xarray>=2022.6", "pyyaml>=5.4", "netCDF4>=1.6"]
+[project.optional-dependencies]
+test = ["pytest>=7"]
+sample = ["cdsapi"]
+[project.scripts]
+isenmc-m1 = "isenmc_m1.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,10 @@
+# Exact environment used for this M1 verification on macOS ARM64 and Python 3.13.
+# Install these dependencies first, then: python -m pip install --no-deps -e .
+numpy==2.5.5
+scipy==1.18.1
+xarray==2026.9.0
+PyYAML==6.0.3
+netCDF4==1.7.5.1.post1
+pytest==9.2.0
+pandas==3.1.1
+cftime==1.6.6.1
