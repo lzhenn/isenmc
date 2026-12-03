@@ -14,8 +14,6 @@ DEFAULTS = {
     "run": {"name": "m1_sample", "start": None, "end": None, "output_dir": "../outputs/sample"},
     "input": {"format": "netcdf", "coords": {}, "level_units": "hPa", "grid": {},
               "dat": {"dtype": "float32", "endian": "little", "fill_value": None}, "variables": {}},
-    "grid_out": {"lon": {"start": 0., "step": 1., "n": 360},
-                 "lat": {"start": -90., "step": 1., "n": 181}},
     "regrid": {"method": "auto"},
     "vertical": {"theta_levels": [210,260,270,280,290,300,315,330,350,370,400,450,550,650,850,1200]},
     "output": {"dtype": "float32", "compress": True},
@@ -56,7 +54,6 @@ def load_config(source):
         if any(k not in inp["grid"] for k in ("lat","lon","levels")):raise ConfigError("DAT needs lat/lon/levels")
         if str(inp["level_units"]).lower()!="hpa":raise ConfigError("DAT pressure levels must be configured in hPa")
         if inp["dat"]["endian"] not in ("little","big"):raise ConfigError("DAT endian must be little or big")
-    if cfg["grid_out"]!=DEFAULTS["grid_out"]:raise ConfigError("output grid must be lat -90..90, lon 0..359, step 1 degree")
     if cfg["regrid"]["method"] not in ("auto","bilinear","conservative"):raise ConfigError("invalid regrid method")
     levels=np.asarray(cfg["vertical"]["theta_levels"],dtype=float)
     if levels.size<2 or not np.isfinite(levels).all() or (np.diff(levels)<=0).any():raise ConfigError("theta levels must be finite and strictly increasing")

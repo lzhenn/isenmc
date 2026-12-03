@@ -13,16 +13,9 @@ import numpy as np
 from .constants import A_EARTH
 
 
-def axis(spec):
-    return spec["start"] + spec["step"] * np.arange(spec["n"], dtype="f8")
-
-
-def target_grid(cfg):
-    lon = axis(cfg["grid_out"]["lon"])
-    lat = axis(cfg["grid_out"]["lat"])
-    if lat[0] > lat[-1]:
-        lat = lat[::-1]
-    return lat, lon
+def target_grid():
+    """Return the fixed global 1-degree output coordinates in latitude, longitude order."""
+    return np.arange(-90., 91.), np.arange(360.)
 
 
 def lat_bounds(lat):

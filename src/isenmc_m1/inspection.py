@@ -38,13 +38,16 @@ def inspect(config,write_standardized=False):
         stats[key]={"dimensions":dict(da.sizes),"units":da.attrs["units"],
                     "min":float(da.values[finite].min()),"max":float(da.values[finite].max()),
                     "missing":int((~finite).sum())}
-    dst_lat,dst_lon=target_grid(cfg)
+    dst_lat,dst_lon=target_grid()
     rg=Regridder(lat,lon,dst_lat,dst_lon,cfg["regrid"]["method"])
     report={"scope":"M1 single-day data interface validation", "sample_date":str(day),
             "input_format":cfg["input"]["format"],"variables":stats,
             "source_grid":{"nlat":len(lat),"nlon":len(lon),"levels_hpa":levels.tolist(),
                            "time_steps":[str(v) for v in ref.time.values]},
-            "output_grid":{"lat_start":-90,"lat_end":90,"nlat":181,"lon_start":0,"lon_end":359,"nlon":360},
+            "output_grid":{
+                "lat_start": float(dst_lat[0]), "lat_end": float(dst_lat[-1]), "nlat": len(dst_lat),
+                "lon_start": float(dst_lon[0]), "lon_end": float(dst_lon[-1]), "nlon": len(dst_lon),
+            },
             "regrid_method":"none" if rg.identity else rg.method,
             "theta_levels_k":cfg["vertical"]["theta_levels"],
             "theta_note":"Configuration recorded only; no isentropic diagnostic is computed.",

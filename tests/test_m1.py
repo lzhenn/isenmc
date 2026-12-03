@@ -46,10 +46,17 @@ def test_netcdf_dat_equivalence(sample,tmp_path):
 
 def test_single_day_inspection_and_export(sample,tmp_path):
     report=inspect(configuration(sample,tmp_path),write_standardized=True)
-    assert report['regrid_method']=='bilinear' and report['output_grid']['nlat']==181
-    assert json.loads((tmp_path/'inspection.json').read_text())['sample_date']=='2001-01-10'
+    assert report['regrid_method']=='bilinear'
+    saved_report = json.loads((tmp_path/'inspection.json').read_text())
+    assert saved_report['sample_date']=='2001-01-10'
     with xr.open_dataset(tmp_path/report['standardized_input_file'],engine=nc_engine()) as ds:
         assert dict(ds.sizes)=={'time':4,'level':3,'lat':181,'lon':360}
+        np.testing.assert_array_equal(ds.lat.values, np.arange(-90., 91.))
+        np.testing.assert_array_equal(ds.lon.values, np.arange(360.))
+        assert saved_report['output_grid'] == {
+            'lat_start': ds.lat.values[0], 'lat_end': ds.lat.values[-1], 'nlat': ds.sizes['lat'],
+            'lon_start': ds.lon.values[0], 'lon_end': ds.lon.values[-1], 'nlon': ds.sizes['lon'],
+        }
         assert set(ds.data_vars)=={'t','v','ps'}
         assert ds['t'].attrs['units']=='K' and ds.ps.attrs['units']=='Pa'
         assert ds['t'].encoding['_FillValue']==np.float32(9.96921e36)
@@ -57,7 +64,7 @@ def test_single_day_inspection_and_export(sample,tmp_path):
 @pytest.mark.parametrize('bad',[{'run':{'start':'2001-01-10','end':'2001-01-11'}},
                                {'vertical':{'theta_levels':[300,290]}},
                                {'regrid':{'method':'unknown'}},
-                               {'grid_out':{'lat':{'start':-90.,'step':1.,'n':180}}}])
+                               {'grid_out':{}}])
 def test_invalid_configuration(sample,tmp_path,bad):
     c=configuration(sample,tmp_path)
     for k,v in bad.items():c[k]=dict(c.get(k,{}),**v)
